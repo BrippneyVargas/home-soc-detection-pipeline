@@ -216,3 +216,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Docker
+docker-compose.override.yml
+
+# ELK data volumes (these get huge and shouldn't be committed)
+elasticsearch-data/
+esdata/
+
+# Raw log dumps from the lab
+*.log
+logs/
+
+# OS junk
+.DS_Store
+Thumbs.db
