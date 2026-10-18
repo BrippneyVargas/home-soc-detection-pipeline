@@ -225,8 +225,36 @@ elasticsearch-data/
 esdata/
 
 # Raw log dumps from the lab
-*.log
+# (*.log is already ignored above; save test fixtures and ground-truth
+#  run records as .jsonl or .json so they can be committed)
 logs/
+
+# ---------------------------------------------------------------
+# Home SOC lab additions
+# ---------------------------------------------------------------
+
+# Lab VM images and installers (huge, never commit)
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+VirtualBox VMs/
+
+# Secrets and tokens (never commit these)
+*.token
+*.pem
+*.key
+id_ed25519*
+secrets/
+
+# Large captures and downloaded agents
+*.pcap
+*.pcapng
+elastic-agent-*.tar.gz
+elastic-agent-*.zip
 
 # OS junk
 .DS_Store
