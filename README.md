@@ -4,8 +4,6 @@
 
 Hi! This is my Home Lab project. I'm building a mini security operations center (SOC) inside an isolated virtual company network. It collects logs from every machine, simulates real attack techniques, and uses **detection rules** to alert me when suspicious activity happens. Then I measure how good each rule is and tune it to cut false alarms.
 
-*Capstone project: CS 4200, Fall 2026. Status: in progress (build phase starts Oct 19).*
-
 ---
 
 ## What does this project do? (In 3 bullets)
