@@ -1,0 +1,1 @@
+zeek.connection.state:(S0 OR REJ)

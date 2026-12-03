@@ -1,0 +1,26 @@
+﻿title: HSOC-002 Suspicious PowerShell Encoded Command
+id: 7cc9549f-8a28-47a1-ace1-9f0575990e93
+status: experimental
+description: PowerShell started with an encoded command flag. Validated with Atomic Red Team T1059.001 test 15 (GUID starts 86a43bad).
+author: Brippney Vargas
+date: 2026-11-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_flag:
+    CommandLine|contains:
+      - ' -enc'
+      - ' -ec '
+      - ' -EncodedCommand'
+  condition: selection_img and selection_flag
+falsepositives:
+  - Administrators using encoded commands for deployment
+level: medium

@@ -1,0 +1,939 @@
+{
+  "_index": ".internal.alerts-security.alerts-default-000001",
+  "_id": "cb85e8178546f71f918d5ce79119c5c8c433fee50eadc93472ee452de3822d31",
+  "_version": 1,
+  "_score": 0,
+  "_source": {
+    "kibana.alert.rule.execution.timestamp": "2026-12-01T07:49:02.818Z",
+    "kibana.alert.start": "2026-12-01T07:49:02.818Z",
+    "kibana.alert.last_detected": "2026-12-01T07:49:02.818Z",
+    "kibana.version": "9.5.6",
+    "kibana.alert.rule.parameters": {
+      "description": "Detects a value written to a CurrentVersion Run or RunOnce registry key that points to a user-writable path. Persistence, ATT&CK T1547.001.",
+      "risk_score": 47,
+      "severity": "medium",
+      "license": "",
+      "meta": {
+        "kibana_siem_app_url": "http://10.10.20.10:5601/app/security"
+      },
+      "author": [],
+      "false_positives": [],
+      "from": "now-6m",
+      "rule_id": "03480e70-0499-4e83-9158-0a02b1530c0b",
+      "max_signals": 100,
+      "risk_score_mapping": [],
+      "severity_mapping": [],
+      "threat": [
+        {
+          "framework": "MITRE ATT&CK",
+          "tactic": {
+            "id": "TA0003",
+            "name": "Persistence",
+            "reference": "https://attack.mitre.org/tactics/TA0003/"
+          },
+          "technique": [
+            {
+              "id": "T1547",
+              "name": "Boot or Logon Autostart Execution",
+              "reference": "https://attack.mitre.org/techniques/T1547/",
+              "subtechnique": [
+                {
+                  "id": "T1547.001",
+                  "name": "Registry Run Keys / Startup Folder",
+                  "reference": "https://attack.mitre.org/techniques/T1547/001/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "to": "now",
+      "references": [],
+      "version": 1,
+      "exceptions_list": [],
+      "immutable": false,
+      "rule_source": {
+        "type": "internal"
+      },
+      "related_integrations": [],
+      "required_fields": [],
+      "setup": "",
+      "type": "query",
+      "language": "lucene",
+      "index": [
+        "logs-windows.sysmon_operational-*"
+      ],
+      "query": "(registry.path:(*\\\\CurrentVersion\\\\Run\\\\* OR *\\\\CurrentVersion\\\\RunOnce\\\\*)) AND (registry.data.strings:(*\\\\Users\\\\* OR *\\\\Temp\\\\* OR *\\\\ProgramData\\\\* OR *\\\\AppData\\\\*))",
+      "filters": []
+    },
+    "kibana.alert.rule.category": "Custom Query Rule",
+    "kibana.alert.rule.consumer": "siem",
+    "kibana.alert.rule.execution.uuid": "ab3b4898-37bf-4ee9-be7e-7d2eaf5e09ba",
+    "kibana.alert.rule.name": "HSOC-004 Registry Run Key Persistence",
+    "kibana.alert.rule.producer": "siem",
+    "kibana.alert.rule.revision": 1,
+    "kibana.alert.rule.rule_type_id": "siem.queryRule",
+    "kibana.alert.rule.uuid": "8f46faad-db47-4f6c-8902-4dcdd8335269",
+    "kibana.space_ids": [
+      "default"
+    ],
+    "kibana.alert.rule.tags": [],
+    "@timestamp": "2026-12-01T07:49:02.764Z",
+    "registry": {
+      "hive": "HKU",
+      "path": "HKU\\S-1-5-21-1813497481-2234270049-2003488662-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\HsocTest",
+      "data": {
+        "strings": [
+          "C:\\Users\\Public\\x.exe"
+        ],
+        "type": "REG_SZ"
+      },
+      "value": "HsocTest",
+      "key": "S-1-5-21-1813497481-2234270049-2003488662-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\HsocTest"
+    },
+    "agent": {
+      "name": "WIN-CLI01",
+      "id": "1880b05c-472c-48cc-a2dc-6a6e46f01a15",
+      "ephemeral_id": "8e0d92ec-f22c-4dd5-a5ce-b30f6c32962b",
+      "type": "filebeat",
+      "version": "9.5.6"
+    },
+    "process": {
+      "name": "reg.exe",
+      "pid": 1532,
+      "entity_id": "{F774E2AF-7BA8-6B0E-8C01-000000001700}",
+      "executable": "C:\\WINDOWS\\system32\\reg.exe"
+    },
+    "winlog": {
+      "record_id": "11310",
+      "computer_name": "WIN-CLI01.corp.lab",
+      "process": {
+        "pid": 4076,
+        "thread": {
+          "id": 4868
+        }
+      },
+      "task": "Registry value set (rule: RegistryEvent)",
+      "event_id": "13",
+      "provider_guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "event_data": {
+        "EventType": "SetValue"
+      },
+      "opcode": "Info",
+      "provider_name": "Microsoft-Windows-Sysmon",
+      "version": 2,
+      "user": {
+        "identifier": "S-1-5-18",
+        "domain": "NT AUTHORITY",
+        "name": "SYSTEM",
+        "type": "User"
+      }
+    },
+    "log": {
+      "level": "information"
+    },
+    "elastic_agent": {
+      "id": "1880b05c-472c-48cc-a2dc-6a6e46f01a15",
+      "version": "9.5.6",
+      "snapshot": false
+    },
+    "rule": {
+      "name": "technique_id=T1547.001,technique_name=Registry Run Keys / Startup Folder"
+    },
+    "message": "Registry value set:\nRuleName: technique_id=T1547.001,technique_name=Registry Run Keys / Startup Folder\nEventType: SetValue\nUtcTime: 2026-12-01 07:47:52.688\nProcessGuid: {F774E2AF-7BA8-6B0E-8C01-000000001700}\nProcessId: 1532\nImage: C:\\WINDOWS\\system32\\reg.exe\nTargetObject: HKU\\S-1-5-21-1813497481-2234270049-2003488662-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\HsocTest\nDetails: C:\\Users\\Public\\x.exe\nUser: WIN-CLI01\\localadmin",
+    "input": {
+      "type": "winlog"
+    },
+    "ecs": {
+      "version": "8.17.0"
+    },
+    "related": {
+      "user": [
+        "localadmin"
+      ]
+    },
+    "data_stream": {
+      "namespace": "default",
+      "type": "logs",
+      "dataset": "windows.sysmon_operational"
+    },
+    "host": {
+      "hostname": "WIN-CLI01",
+      "os": {
+        "build": "26300.9457",
+        "kernel": "10.0.26100.9457 (WinBuild.160101.0800)",
+        "name": "Windows 11 Enterprise Evaluation",
+        "family": "windows",
+        "type": "windows",
+        "version": "10.0",
+        "platform": "windows"
+      },
+      "ip": [
+        "fe80::baa9:ec63:74e1:ff95",
+        "169.254.54.104",
+        "fe80::69e6:3854:734b:ed7d",
+        "10.10.10.20",
+        "fe80::deed:81f8:21a1:aed5",
+        "10.10.20.21"
+      ],
+      "name": "win-cli01",
+      "id": "f774e2af-e5d0-44d8-becf-93b6b8cbe497",
+      "mac": [
+        "08-00-27-EF-12-A4",
+        "08-00-27-FD-8C-97",
+        "08-00-27-FF-79-7B"
+      ],
+      "architecture": "x86_64"
+    },
+    "event": {
+      "agent_id_status": "verified",
+      "ingested": "2026-12-01T07:48:38Z",
+      "code": "13",
+      "provider": "Microsoft-Windows-Sysmon",
+      "created": "2026-12-01T07:47:53.463Z",
+      "action": "RegistryEvent (Value Set)",
+      "category": [
+        "configuration",
+        "registry"
+      ],
+      "type": [
+        "change"
+      ],
+      "dataset": "windows.sysmon_operational",
+      "module": "windows"
+    },
+    "user": {
+      "domain": "WIN-CLI01",
+      "name": "localadmin",
+      "id": "S-1-5-18"
+    },
+    "kibana.alert.original_data_stream.namespace": "default",
+    "kibana.alert.original_data_stream.type": "logs",
+    "kibana.alert.original_data_stream.dataset": "windows.sysmon_operational",
+    "kibana.alert.original_event.agent_id_status": "verified",
+    "kibana.alert.original_event.ingested": "2026-12-01T07:48:38Z",
+    "kibana.alert.original_event.code": "13",
+    "kibana.alert.original_event.provider": "Microsoft-Windows-Sysmon",
+    "kibana.alert.original_event.kind": "event",
+    "kibana.alert.original_event.created": "2026-12-01T07:47:53.463Z",
+    "kibana.alert.original_event.action": "RegistryEvent (Value Set)",
+    "kibana.alert.original_event.category": [
+      "configuration",
+      "registry"
+    ],
+    "kibana.alert.original_event.type": [
+      "change"
+    ],
+    "kibana.alert.original_event.dataset": "windows.sysmon_operational",
+    "kibana.alert.original_event.module": "windows",
+    "event.kind": "signal",
+    "kibana.alert.original_time": "2026-12-01T07:47:52.688Z",
+    "kibana.alert.ancestors": [
+      {
+        "id": "AaIwkwBpR4SFdiq9j0dU",
+        "type": "event",
+        "index": ".ds-logs-windows.sysmon_operational-default-2026.11.24-000001",
+        "depth": 0
+      }
+    ],
+    "kibana.alert.status": "active",
+    "kibana.alert.workflow_status": "open",
+    "kibana.alert.depth": 1,
+    "kibana.alert.reason": "configuration, registry event with process reg.exe, by localadmin on win-cli01 created medium alert HSOC-004 Registry Run Key Persistence.",
+    "kibana.alert.severity": "medium",
+    "kibana.alert.risk_score": 47,
+    "kibana.alert.rule.actions": [],
+    "kibana.alert.rule.author": [],
+    "kibana.alert.rule.created_at": "2026-11-30T21:18:09.544Z",
+    "kibana.alert.rule.created_by": "elastic",
+    "kibana.alert.rule.description": "Detects a value written to a CurrentVersion Run or RunOnce registry key that points to a user-writable path. Persistence, ATT&CK T1547.001.",
+    "kibana.alert.rule.enabled": true,
+    "kibana.alert.rule.exceptions_list": [],
+    "kibana.alert.rule.false_positives": [],
+    "kibana.alert.rule.from": "now-6m",
+    "kibana.alert.rule.immutable": false,
+    "kibana.alert.rule.interval": "1m",
+    "kibana.alert.rule.indices": [
+      "logs-windows.sysmon_operational-*"
+    ],
+    "kibana.alert.rule.license": "",
+    "kibana.alert.rule.max_signals": 100,
+    "kibana.alert.rule.references": [],
+    "kibana.alert.rule.risk_score_mapping": [],
+    "kibana.alert.rule.rule_id": "03480e70-0499-4e83-9158-0a02b1530c0b",
+    "kibana.alert.rule.severity_mapping": [],
+    "kibana.alert.rule.threat": [
+      {
+        "framework": "MITRE ATT&CK",
+        "tactic": {
+          "id": "TA0003",
+          "name": "Persistence",
+          "reference": "https://attack.mitre.org/tactics/TA0003/"
+        },
+        "technique": [
+          {
+            "id": "T1547",
+            "name": "Boot or Logon Autostart Execution",
+            "reference": "https://attack.mitre.org/techniques/T1547/",
+            "subtechnique": [
+              {
+                "id": "T1547.001",
+                "name": "Registry Run Keys / Startup Folder",
+                "reference": "https://attack.mitre.org/techniques/T1547/001/"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "kibana.alert.rule.to": "now",
+    "kibana.alert.rule.type": "query",
+    "kibana.alert.rule.updated_at": "2026-11-30T21:34:48.048Z",
+    "kibana.alert.rule.updated_by": "elastic",
+    "kibana.alert.rule.version": 1,
+    "kibana.alert.uuid": "cb85e8178546f71f918d5ce79119c5c8c433fee50eadc93472ee452de3822d31",
+    "kibana.alert.workflow_tags": [],
+    "kibana.alert.workflow_assignee_ids": [],
+    "kibana.alert.rule.meta.kibana_siem_app_url": "http://10.10.20.10:5601/app/security",
+    "kibana.alert.rule.risk_score": 47,
+    "kibana.alert.rule.severity": "medium",
+    "kibana.alert.intended_timestamp": "2026-12-01T07:49:02.764Z",
+    "kibana.alert.rule.execution.type": "scheduled"
+  },
+  "fields": {
+    "kibana.alert.rule.updated_by": [
+      "elastic"
+    ],
+    "elastic_agent.version": [
+      "9.5.6"
+    ],
+    "host.os.name.text": [
+      "Windows 11 Enterprise Evaluation"
+    ],
+    "host.hostname": [
+      "WIN-CLI01"
+    ],
+    "signal.original_event.created": [
+      "2026-12-01T07:47:53.463Z"
+    ],
+    "host.mac": [
+      "08-00-27-EF-12-A4",
+      "08-00-27-FD-8C-97",
+      "08-00-27-FF-79-7B"
+    ],
+    "signal.rule.threat.technique.subtechnique.id": [
+      "T1547.001"
+    ],
+    "winlog.process.pid": [
+      4076
+    ],
+    "kibana.alert.rule.threat.technique.id": [
+      "T1547"
+    ],
+    "signal.rule.enabled": [
+      "true"
+    ],
+    "host.os.version": [
+      "10.0"
+    ],
+    "signal.rule.max_signals": [
+      100
+    ],
+    "kibana.alert.risk_score": [
+      47
+    ],
+    "signal.rule.updated_at": [
+      "2026-11-30T21:34:48.048Z"
+    ],
+    "kibana.alert.rule.threat.technique.subtechnique.reference": [
+      "https://attack.mitre.org/techniques/T1547/001/"
+    ],
+    "host.os.type": [
+      "windows"
+    ],
+    "signal.original_event.code": [
+      "13"
+    ],
+    "kibana.alert.original_event.module": [
+      "windows"
+    ],
+    "kibana.alert.rule.interval": [
+      "1m"
+    ],
+    "kibana.alert.rule.type": [
+      "query"
+    ],
+    "event.provider": [
+      "Microsoft-Windows-Sysmon"
+    ],
+    "kibana.alert.rule.immutable": [
+      "false"
+    ],
+    "registry.data.type": [
+      "REG_SZ"
+    ],
+    "kibana.alert.rule.version": [
+      "1"
+    ],
+    "process.entity_id": [
+      "{F774E2AF-7BA8-6B0E-8C01-000000001700}"
+    ],
+    "host.ip": [
+      "fe80::baa9:ec63:74e1:ff95",
+      "169.254.54.104",
+      "fe80::69e6:3854:734b:ed7d",
+      "10.10.10.20",
+      "fe80::deed:81f8:21a1:aed5",
+      "10.10.20.21"
+    ],
+    "agent.type": [
+      "filebeat"
+    ],
+    "process.executable.text": [
+      "C:\\WINDOWS\\system32\\reg.exe"
+    ],
+    "signal.original_event.category": [
+      "configuration",
+      "registry"
+    ],
+    "signal.rule.threat.framework": [
+      "MITRE ATT&CK"
+    ],
+    "host.id": [
+      "f774e2af-e5d0-44d8-becf-93b6b8cbe497"
+    ],
+    "elastic_agent.id": [
+      "1880b05c-472c-48cc-a2dc-6a6e46f01a15"
+    ],
+    "kibana.alert.rule.indices": [
+      "logs-windows.sysmon_operational-*"
+    ],
+    "signal.rule.threat.technique.subtechnique.reference": [
+      "https://attack.mitre.org/techniques/T1547/001/"
+    ],
+    "signal.rule.updated_by": [
+      "elastic"
+    ],
+    "winlog.channel": [
+      "Microsoft-Windows-Sysmon/Operational"
+    ],
+    "host.os.platform": [
+      "windows"
+    ],
+    "kibana.alert.intended_timestamp": [
+      "2026-12-01T07:49:02.764Z"
+    ],
+    "kibana.alert.rule.severity": [
+      "medium"
+    ],
+    "winlog.opcode": [
+      "Info"
+    ],
+    "kibana.alert.rule.execution.timestamp": [
+      "2026-12-01T07:49:02.818Z"
+    ],
+    "signal.rule.threat.technique.reference": [
+      "https://attack.mitre.org/techniques/T1547/"
+    ],
+    "kibana.version": [
+      "9.5.6"
+    ],
+    "signal.ancestors.type": [
+      "event"
+    ],
+    "registry.value": [
+      "HsocTest"
+    ],
+    "user.name.text": [
+      "localadmin"
+    ],
+    "kibana.alert.ancestors.id": [
+      "AaIwkwBpR4SFdiq9j0dU"
+    ],
+    "process.name.text": [
+      "reg.exe"
+    ],
+    "kibana.alert.original_data_stream.namespace": [
+      "default"
+    ],
+    "kibana.alert.original_event.code": [
+      "13"
+    ],
+    "kibana.alert.rule.description": [
+      "Detects a value written to a CurrentVersion Run or RunOnce registry key that points to a user-writable path. Persistence, ATT&CK T1547.001."
+    ],
+    "winlog.computer_name": [
+      "WIN-CLI01.corp.lab"
+    ],
+    "kibana.alert.rule.producer": [
+      "siem"
+    ],
+    "kibana.alert.rule.to": [
+      "now"
+    ],
+    "kibana.alert.original_event.ingested": [
+      "2026-12-01T07:48:38.000Z"
+    ],
+    "registry.hive": [
+      "HKU"
+    ],
+    "signal.rule.id": [
+      "8f46faad-db47-4f6c-8902-4dcdd8335269"
+    ],
+    "signal.reason": [
+      "configuration, registry event with process reg.exe, by localadmin on win-cli01 created medium alert HSOC-004 Registry Run Key Persistence."
+    ],
+    "signal.rule.risk_score": [
+      47
+    ],
+    "host.os.name": [
+      "Windows 11 Enterprise Evaluation"
+    ],
+    "log.level": [
+      "information"
+    ],
+    "signal.status": [
+      "open"
+    ],
+    "rule.name": [
+      "technique_id=T1547.001,technique_name=Registry Run Keys / Startup Folder"
+    ],
+    "kibana.alert.rule.threat.tactic.name": [
+      "Persistence"
+    ],
+    "kibana.alert.rule.uuid": [
+      "8f46faad-db47-4f6c-8902-4dcdd8335269"
+    ],
+    "kibana.alert.original_event.category": [
+      "configuration",
+      "registry"
+    ],
+    "signal.original_event.provider": [
+      "Microsoft-Windows-Sysmon"
+    ],
+    "process.name": [
+      "reg.exe"
+    ],
+    "kibana.alert.ancestors.index": [
+      ".ds-logs-windows.sysmon_operational-default-2026.11.24-000001"
+    ],
+    "agent.version": [
+      "9.5.6"
+    ],
+    "host.os.family": [
+      "windows"
+    ],
+    "kibana.alert.rule.from": [
+      "now-6m"
+    ],
+    "kibana.alert.rule.parameters": [
+      {
+        "severity": "medium",
+        "max_signals": 100,
+        "rule_source": {
+          "type": "internal"
+        },
+        "risk_score": 47,
+        "query": "(registry.path:(*\\\\CurrentVersion\\\\Run\\\\* OR *\\\\CurrentVersion\\\\RunOnce\\\\*)) AND (registry.data.strings:(*\\\\Users\\\\* OR *\\\\Temp\\\\* OR *\\\\ProgramData\\\\* OR *\\\\AppData\\\\*))",
+        "description": "Detects a value written to a CurrentVersion Run or RunOnce registry key that points to a user-writable path. Persistence, ATT&CK T1547.001.",
+        "index": "logs-windows.sysmon_operational-*",
+        "language": "lucene",
+        "type": "query",
+        "version": 1,
+        "rule_id": "03480e70-0499-4e83-9158-0a02b1530c0b",
+        "license": "",
+        "immutable": false,
+        "meta": {
+          "kibana_siem_app_url": "http://10.10.20.10:5601/app/security"
+        },
+        "setup": "",
+        "from": "now-6m",
+        "threat": {
+          "framework": "MITRE ATT&CK",
+          "tactic": {
+            "id": "TA0003",
+            "name": "Persistence",
+            "reference": "https://attack.mitre.org/tactics/TA0003/"
+          },
+          "technique": [
+            {
+              "id": "T1547",
+              "name": "Boot or Logon Autostart Execution",
+              "reference": "https://attack.mitre.org/techniques/T1547/",
+              "subtechnique": [
+                {
+                  "id": "T1547.001",
+                  "name": "Registry Run Keys / Startup Folder",
+                  "reference": "https://attack.mitre.org/techniques/T1547/001/"
+                }
+              ]
+            }
+          ]
+        },
+        "to": "now"
+      }
+    ],
+    "kibana.alert.rule.threat.tactic.id": [
+      "TA0003"
+    ],
+    "signal.original_event.kind": [
+      "event"
+    ],
+    "kibana.alert.rule.threat.technique.name": [
+      "Boot or Logon Autostart Execution"
+    ],
+    "signal.depth": [
+      1
+    ],
+    "signal.rule.immutable": [
+      "false"
+    ],
+    "host.os.build": [
+      "26300.9457"
+    ],
+    "signal.rule.name": [
+      "HSOC-004 Registry Run Key Persistence"
+    ],
+    "event.module": [
+      "windows"
+    ],
+    "host.os.kernel": [
+      "10.0.26100.9457 (WinBuild.160101.0800)"
+    ],
+    "kibana.alert.rule.license": [
+      ""
+    ],
+    "kibana.alert.rule.threat.technique.subtechnique.id": [
+      "T1547.001"
+    ],
+    "kibana.alert.original_event.kind": [
+      "event"
+    ],
+    "winlog.task": [
+      "Registry value set (rule: RegistryEvent)"
+    ],
+    "winlog.user.domain": [
+      "NT AUTHORITY"
+    ],
+    "signal.rule.description": [
+      "Detects a value written to a CurrentVersion Run or RunOnce registry key that points to a user-writable path. Persistence, ATT&CK T1547.001."
+    ],
+    "message": [
+      "Registry value set:\nRuleName: technique_id=T1547.001,technique_name=Registry Run Keys / Startup Folder\nEventType: SetValue\nUtcTime: 2026-12-01 07:47:52.688\nProcessGuid: {F774E2AF-7BA8-6B0E-8C01-000000001700}\nProcessId: 1532\nImage: C:\\WINDOWS\\system32\\reg.exe\nTargetObject: HKU\\S-1-5-21-1813497481-2234270049-2003488662-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\HsocTest\nDetails: C:\\Users\\Public\\x.exe\nUser: WIN-CLI01\\localadmin"
+    ],
+    "kibana.alert.original_data_stream.type": [
+      "logs"
+    ],
+    "kibana.space_ids": [
+      "default"
+    ],
+    "kibana.alert.severity": [
+      "medium"
+    ],
+    "signal.ancestors.depth": [
+      0
+    ],
+    "event.category": [
+      "configuration",
+      "registry"
+    ],
+    "kibana.alert.reason.text": [
+      "configuration, registry event with process reg.exe, by localadmin on win-cli01 created medium alert HSOC-004 Registry Run Key Persistence."
+    ],
+    "kibana.alert.ancestors.depth": [
+      0
+    ],
+    "kibana.alert.rule.threat.technique.subtechnique.name": [
+      "Registry Run Keys / Startup Folder"
+    ],
+    "agent.name": [
+      "WIN-CLI01"
+    ],
+    "event.agent_id_status": [
+      "verified"
+    ],
+    "registry.path": [
+      "HKU\\S-1-5-21-1813497481-2234270049-2003488662-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\HsocTest"
+    ],
+    "user.id": [
+      "S-1-5-18"
+    ],
+    "input.type": [
+      "winlog"
+    ],
+    "registry.data.strings": [
+      "C:\\Users\\Public\\x.exe"
+    ],
+    "signal.rule.threat.technique.subtechnique.name": [
+      "Registry Run Keys / Startup Folder"
+    ],
+    "related.user": [
+      "localadmin"
+    ],
+    "host.architecture": [
+      "x86_64"
+    ],
+    "kibana.alert.start": [
+      "2026-12-01T07:49:02.818Z"
+    ],
+    "event.code": [
+      "13"
+    ],
+    "kibana.alert.original_event.type": [
+      "change"
+    ],
+    "agent.id": [
+      "1880b05c-472c-48cc-a2dc-6a6e46f01a15"
+    ],
+    "signal.original_event.module": [
+      "windows"
+    ],
+    "signal.rule.from": [
+      "now-6m"
+    ],
+    "kibana.alert.rule.enabled": [
+      "true"
+    ],
+    "kibana.alert.ancestors.type": [
+      "event"
+    ],
+    "winlog.process.thread.id": [
+      4868
+    ],
+    "signal.ancestors.index": [
+      ".ds-logs-windows.sysmon_operational-default-2026.11.24-000001"
+    ],
+    "user.name": [
+      "localadmin"
+    ],
+    "kibana.alert.original_data_stream.dataset": [
+      "windows.sysmon_operational"
+    ],
+    "elastic_agent.snapshot": [
+      false
+    ],
+    "user.domain": [
+      "WIN-CLI01"
+    ],
+    "signal.original_event.type": [
+      "change"
+    ],
+    "kibana.alert.rule.max_signals": [
+      100
+    ],
+    "kibana.alert.rule.risk_score": [
+      47
+    ],
+    "signal.original_event.dataset": [
+      "windows.sysmon_operational"
+    ],
+    "signal.rule.threat.technique.id": [
+      "T1547"
+    ],
+    "winlog.user.name": [
+      "SYSTEM"
+    ],
+    "kibana.alert.rule.consumer": [
+      "siem"
+    ],
+    "kibana.alert.rule.category": [
+      "Custom Query Rule"
+    ],
+    "event.action": [
+      "RegistryEvent (Value Set)"
+    ],
+    "event.ingested": [
+      "2026-12-01T07:48:38.000Z"
+    ],
+    "@timestamp": [
+      "2026-12-01T07:49:02.764Z"
+    ],
+    "kibana.alert.original_event.action": [
+      "RegistryEvent (Value Set)"
+    ],
+    "winlog.event_data.EventType": [
+      "SetValue"
+    ],
+    "data_stream.dataset": [
+      "windows.sysmon_operational"
+    ],
+    "kibana.alert.original_event.agent_id_status": [
+      "verified"
+    ],
+    "agent.ephemeral_id": [
+      "8e0d92ec-f22c-4dd5-a5ce-b30f6c32962b"
+    ],
+    "kibana.alert.rule.execution.uuid": [
+      "ab3b4898-37bf-4ee9-be7e-7d2eaf5e09ba"
+    ],
+    "kibana.alert.uuid": [
+      "cb85e8178546f71f918d5ce79119c5c8c433fee50eadc93472ee452de3822d31"
+    ],
+    "kibana.alert.rule.meta.kibana_siem_app_url": [
+      "http://10.10.20.10:5601/app/security"
+    ],
+    "signal.rule.threat.technique.name": [
+      "Boot or Logon Autostart Execution"
+    ],
+    "signal.rule.license": [
+      ""
+    ],
+    "kibana.alert.rule.rule_id": [
+      "03480e70-0499-4e83-9158-0a02b1530c0b"
+    ],
+    "signal.rule.type": [
+      "query"
+    ],
+    "winlog.provider_guid": [
+      "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}"
+    ],
+    "winlog.provider_name": [
+      "Microsoft-Windows-Sysmon"
+    ],
+    "process.pid": [
+      1532
+    ],
+    "signal.rule.created_by": [
+      "elastic"
+    ],
+    "signal.rule.interval": [
+      "1m"
+    ],
+    "kibana.alert.rule.created_by": [
+      "elastic"
+    ],
+    "winlog.record_id": [
+      "11310"
+    ],
+    "registry.key": [
+      "S-1-5-21-1813497481-2234270049-2003488662-1001\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\HsocTest"
+    ],
+    "kibana.alert.rule.name": [
+      "HSOC-004 Registry Run Key Persistence"
+    ],
+    "host.name": [
+      "win-cli01"
+    ],
+    "kibana.alert.rule.threat.technique.reference": [
+      "https://attack.mitre.org/techniques/T1547/"
+    ],
+    "event.kind": [
+      "signal"
+    ],
+    "winlog.version": [
+      2
+    ],
+    "signal.rule.created_at": [
+      "2026-11-30T21:18:09.544Z"
+    ],
+    "kibana.alert.workflow_status": [
+      "open"
+    ],
+    "kibana.alert.original_event.created": [
+      "2026-12-01T07:47:53.463Z"
+    ],
+    "kibana.alert.reason": [
+      "configuration, registry event with process reg.exe, by localadmin on win-cli01 created medium alert HSOC-004 Registry Run Key Persistence."
+    ],
+    "signal.rule.threat.tactic.id": [
+      "TA0003"
+    ],
+    "data_stream.type": [
+      "logs"
+    ],
+    "signal.ancestors.id": [
+      "AaIwkwBpR4SFdiq9j0dU"
+    ],
+    "signal.original_time": [
+      "2026-12-01T07:47:52.688Z"
+    ],
+    "ecs.version": [
+      "8.17.0"
+    ],
+    "signal.rule.severity": [
+      "medium"
+    ],
+    "event.created": [
+      "2026-12-01T07:47:53.463Z"
+    ],
+    "kibana.alert.depth": [
+      1
+    ],
+    "kibana.alert.rule.revision": [
+      1
+    ],
+    "signal.rule.version": [
+      "1"
+    ],
+    "kibana.alert.status": [
+      "active"
+    ],
+    "kibana.alert.last_detected": [
+      "2026-12-01T07:49:02.818Z"
+    ],
+    "kibana.alert.original_event.dataset": [
+      "windows.sysmon_operational"
+    ],
+    "winlog.user.type": [
+      "User"
+    ],
+    "kibana.alert.rule.rule_type_id": [
+      "siem.queryRule"
+    ],
+    "kibana.alert.original_event.provider": [
+      "Microsoft-Windows-Sysmon"
+    ],
+    "signal.rule.rule_id": [
+      "03480e70-0499-4e83-9158-0a02b1530c0b"
+    ],
+    "signal.rule.threat.tactic.reference": [
+      "https://attack.mitre.org/tactics/TA0003/"
+    ],
+    "process.executable": [
+      "C:\\WINDOWS\\system32\\reg.exe"
+    ],
+    "winlog.user.identifier": [
+      "S-1-5-18"
+    ],
+    "signal.rule.threat.tactic.name": [
+      "Persistence"
+    ],
+    "kibana.alert.rule.threat.framework": [
+      "MITRE ATT&CK"
+    ],
+    "data_stream.namespace": [
+      "default"
+    ],
+    "kibana.alert.rule.updated_at": [
+      "2026-11-30T21:34:48.048Z"
+    ],
+    "winlog.event_id": [
+      "13"
+    ],
+    "kibana.alert.rule.threat.tactic.reference": [
+      "https://attack.mitre.org/tactics/TA0003/"
+    ],
+    "signal.original_event.action": [
+      "RegistryEvent (Value Set)"
+    ],
+    "kibana.alert.rule.created_at": [
+      "2026-11-30T21:18:09.544Z"
+    ],
+    "signal.rule.to": [
+      "now"
+    ],
+    "event.type": [
+      "change"
+    ],
+    "kibana.alert.rule.execution.type": [
+      "scheduled"
+    ],
+    "event.dataset": [
+      "windows.sysmon_operational"
+    ],
+    "kibana.alert.original_time": [
+      "2026-12-01T07:47:52.688Z"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+title: HSOC-004 Run Key Set to a User-Writable Path
+id: 64ee4bf2-9286-4804-aaa8-1d47b461bdce
+status: experimental
+description: A Run or RunOnce registry value is set to a program in a folder a normal user can write to (Sysmon event 13). Version 1.
+author: Brippney Vargas
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+  selection_path:
+    Details|contains:
+      - '\Users\'
+      - '\Temp\'
+      - '\ProgramData\'
+      - '\AppData\'
+  condition: selection_key and selection_path
+falsepositives:
+  - Applications that start with Windows from AppData (chat clients, cloud sync tools)
+level: medium

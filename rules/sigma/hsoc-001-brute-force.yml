@@ -1,0 +1,19 @@
+title: HSOC-001 Failed Windows Logon
+id: d35ff0b5-18ca-440f-9034-c16a0b908078
+status: experimental
+description: A failed logon (Security event 4625). The counting (10 or more from one source.ip in 5 minutes) is done by an Elastic threshold rule, because Sigma cannot count. See docs/sigma-gaps.md. Version 1.
+author: Brippney Vargas
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1110
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+falsepositives:
+  - Users mistyping their password
+level: low

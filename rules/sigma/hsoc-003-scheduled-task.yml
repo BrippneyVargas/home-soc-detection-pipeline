@@ -1,0 +1,27 @@
+title: HSOC-003 Scheduled Task Created Pointing at a User-Writable Path
+id: 89af694d-9e3f-4c8d-ae33-b2d06dfe3635
+status: experimental
+description: schtasks.exe creates a task whose command is in a folder a normal user can write to. Version 1.
+author: Brippney Vargas
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\schtasks.exe'
+  selection_create:
+    CommandLine|contains: ' /create '
+  selection_path:
+    CommandLine|contains:
+      - '\Users\'
+      - '\Temp\'
+      - '\ProgramData\'
+      - '\AppData\'
+  condition: selection_img and selection_create and selection_path
+falsepositives:
+  - Installers and updaters that create tasks from AppData or ProgramData
+level: medium

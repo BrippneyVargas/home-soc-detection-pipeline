@@ -1,0 +1,8 @@
+rule_id,attack_id,atomic_tests,atomic_guids,atomic_red_team_commit,sigma_file,elastic_rule_type,data_source
+HSOC-001,T1110,CONFIRM (design doc section 7),CONFIRM (fill in Part 10),CONFIRM (fill in Part 10),hsoc-001-brute-force.yml,Threshold (source.ip >= 10 in 5 min) plus a second rule for password spray,logs-system.security-*
+HSOC-002,T1059.001,15,CONFIRM full GUID (starts 86a43bad),CONFIRM (fill in Part 10),hsoc-002-powershell-encoded.yml,Custom query,logs-windows.sysmon_operational-* and logs-windows.powershell_operational-* and logs-system.security-*
+HSOC-003,T1053.005,CONFIRM (design doc section 7),CONFIRM (fill in Part 10),CONFIRM (fill in Part 10),hsoc-003-scheduled-task.yml,Custom query,Sysmon and Security
+HSOC-004,T1547.001,CONFIRM (design doc section 7),CONFIRM (fill in Part 10),CONFIRM (fill in Part 10),hsoc-004-run-key.yml,Custom query,logs-windows.sysmon_operational-*
+HSOC-005,T1003.001,CONFIRM (design doc section 7),CONFIRM (fill in Part 10),CONFIRM (fill in Part 10),hsoc-005-lsass-access.yml,Custom query,logs-windows.sysmon_operational-*
+HSOC-006,T1021.002,CONFIRM (design doc section 7),CONFIRM (fill in Part 10),CONFIRM (fill in Part 10),hsoc-006-admin-share.yml,Custom query plus an EQL sequence rule,logs-system.security-* and logs-system.system-*
+HSOC-007,T1046,CONFIRM (design doc section 7),CONFIRM (fill in Part 10),CONFIRM (fill in Part 10),hsoc-007-port-scan.yml,Threshold (25 distinct destination.port from one source.ip in 60 s),logs-zeek.connection-*

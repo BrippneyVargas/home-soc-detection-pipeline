@@ -1,0 +1,30 @@
+title: HSOC-005 Suspicious Process Access to LSASS
+id: 89e90f94-600d-47fe-ab9f-d0e20203d3d2
+status: experimental
+description: A process opens LSASS memory with rights used to read credentials (Sysmon event 10), excluding known system callers. Version 1.
+author: Brippney Vargas
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_system:
+    SourceImage|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Program Files\Windows Defender\'
+      - 'C:\ProgramData\Microsoft\Windows Defender\'
+  condition: selection and not filter_system
+falsepositives:
+  - Security and monitoring tools that read LSASS (tune after the baseline)
+level: high

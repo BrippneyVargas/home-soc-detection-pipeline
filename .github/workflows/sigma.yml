@@ -1,0 +1,14 @@
+name: sigma-check
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install sigma-cli
+      - run: sigma plugin install elasticsearch
+      - run: sigma check rules/sigma
+      - run: sigma convert -t lucene -p ecs_windows rules/sigma -o /tmp/out.txt

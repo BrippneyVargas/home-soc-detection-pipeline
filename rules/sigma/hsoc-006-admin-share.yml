@@ -1,0 +1,22 @@
+title: HSOC-006 Admin Share Access
+id: f59437e5-5905-4a0c-8a1a-d23d20d52a05
+status: experimental
+description: A network share access to ADMIN$ or C$ (Security event 5140). The sequence "network logon, then service install within 60 seconds" is an Elastic EQL rule. See docs/sigma-gaps.md. Version 1.
+author: Brippney Vargas
+date: 2026-11-29
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5140
+    ShareName|endswith:
+      - '\ADMIN$'
+      - '\C$'
+  condition: selection
+falsepositives:
+  - Administrators managing a server through the admin shares
+level: medium

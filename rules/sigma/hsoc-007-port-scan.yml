@@ -1,0 +1,21 @@
+title: HSOC-007 Unanswered or Refused Connection (Port Scan Signal)
+id: 798af9fb-8b8a-4516-9b1f-548407e5d3ee
+status: experimental
+description: A Zeek connection that got no answer (S0) or was refused (REJ). One of these is normal. The scan decision (25 or more distinct destination.port from one source.ip in 60 seconds) is an Elastic threshold rule. See docs/sigma-gaps.md. Version 1.
+author: Brippney Vargas
+date: 2026-11-29
+tags:
+  - attack.discovery
+  - attack.t1046
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection:
+    zeek.connection.state:
+      - 'S0'
+      - 'REJ'
+  condition: selection
+falsepositives:
+  - Services that are down, misconfigured clients
+level: low

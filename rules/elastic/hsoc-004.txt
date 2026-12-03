@@ -1,0 +1,1 @@
+(registry.path:(*\\CurrentVersion\\Run\\* OR *\\CurrentVersion\\RunOnce\\*)) AND (winlog.event_data.Details:(*\\Users\\* OR *\\Temp\\* OR *\\ProgramData\\* OR *\\AppData\\*))

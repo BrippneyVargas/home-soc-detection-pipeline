@@ -1,0 +1,681 @@
+id: d2279fe1-1d7c-479e-a821-a22dd3e3c1ed
+revision: 3
+outputs:
+  default:
+    type: elasticsearch
+    hosts:
+      - https://10.10.20.10:9200
+    ssl.ca_trusted_fingerprint: 3df130eace0e042aad8b7d0c5608b40a6f7709b5f2253af95bc58cb7e1bcb4ba
+    preset: balanced
+fleet:
+  hosts:
+    - https://10.10.20.10:8220
+output_permissions:
+  default:
+    _elastic_agent_monitoring:
+      indices:
+        - names:
+            - logs-elastic_agent.apm_server-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.apm_server-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.auditbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.auditbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.cloud_defend-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.cloudbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.cloudbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.elastic_agent-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.endpoint_security-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.endpoint_security-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.filebeat_input-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.filebeat_input-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.filebeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.filebeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.fleet_server-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.fleet_server-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.heartbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.heartbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.metricbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.metricbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.osquerybeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.osquerybeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.packetbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-elastic_agent.packetbeat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.pf_elastic_collector-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.pf_elastic_symbolizer-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.pf_host_agent-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-elastic_agent.status_change-default
+          privileges:
+            - auto_configure
+            - create_doc
+    _elastic_agent_checks:
+      cluster:
+        - monitor
+    006509ce-c5a6-442c-a453-e3f7d203d600:
+      indices:
+        - names:
+            - logs-system.auth-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-system.syslog-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-system.auth-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-system.syslog-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-system.application-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-system.security-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - logs-system.system-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.cpu-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.diskio-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.filesystem-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.fsstat-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.load-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.memory-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.network-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.process-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.process.summary-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.socket_summary-default
+          privileges:
+            - auto_configure
+            - create_doc
+        - names:
+            - metrics-system.uptime-default
+          privileges:
+            - auto_configure
+            - create_doc
+    ad9ebf15-c12f-41fd-ae84-7d6235be0a5b:
+      indices:
+        - names:
+            - logs-auditd_manager.auditd-default
+          privileges:
+            - auto_configure
+            - create_doc
+agent:
+  download:
+    sourceURI: https://artifacts.elastic.co/downloads/
+  monitoring:
+    enabled: true
+    use_output: default
+    logs: true
+    metrics: true
+    traces: true
+    namespace: default
+  features: {}
+  protection:
+    enabled: false
+    uninstall_token_hash: "<redacted>"
+    signing_key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEcYCJxUV3WV5JKNpmOIVE9ILXMQSvRYQ7vEpCkvXuien7/lZ/oEloPu7VpvnCwHE0x0gbRxybFLGCr7c1V8cIA==
+inputs:
+  - id: logfile-system-006509ce-c5a6-442c-a453-e3f7d203d600
+    name: system-3
+    revision: 1
+    type: logfile
+    use_output: default
+    meta:
+      package:
+        name: system
+        version: 3.5.0
+        policy_template: system
+        release: ga
+    data_stream:
+      namespace: default
+    package_policy_id: 006509ce-c5a6-442c-a453-e3f7d203d600
+    streams:
+      - id: logfile-system.auth-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.auth
+          type: logs
+        ignore_older: 72h
+        paths:
+          - /var/log/auth.log*
+          - /var/log/secure*
+        exclude_files:
+          - \.gz$
+        multiline:
+          pattern: ^\s
+          match: after
+        tags:
+          - system-auth
+        allow_deprecated_use: true
+        processors:
+          - add_fields:
+              target: event
+              fields:
+                module: system
+          - add_locale: null
+          - rename:
+              fields:
+                - from: message
+                  to: event.original
+              ignore_missing: true
+              fail_on_error: false
+          - syslog:
+              field: event.original
+              ignore_missing: true
+              ignore_failure: true
+        condition: (${host.platform} != "windows") and (${host.os_version} != "12
+          (bookworm)" and ${host.os_version} != "13 (trixie)" and
+          (${host.os_platform} != "amzn" or ${host.os_version} != "2023") and
+          (${host.os_platform} != "sles" or (${host.os_version} != "15 SP1" and
+          ${host.os_version} != "15-SP1" and ${host.os_version} != "15 SP2" and
+          ${host.os_version} != "15-SP2" and ${host.os_version} != "15 SP3" and
+          ${host.os_version} != "15-SP3" and ${host.os_version} != "15 SP4" and
+          ${host.os_version} != "15-SP4" and ${host.os_version} != "15 SP5" and
+          ${host.os_version} != "15-SP5" and ${host.os_version} != "15 SP6" and
+          ${host.os_version} != "15-SP6" and ${host.os_version} != "15 SP7" and
+          ${host.os_version} != "15-SP7" and ${host.os_version} != "16.0")))
+      - id: logfile-system.syslog-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.syslog
+          type: logs
+        paths:
+          - /var/log/messages*
+          - /var/log/syslog*
+          - /var/log/system*
+        exclude_files:
+          - \.gz$
+        multiline:
+          pattern: ^\s
+          match: after
+        processors:
+          - add_fields:
+              target: event
+              fields:
+                module: system
+          - add_locale: null
+        allow_deprecated_use: true
+        tags: null
+        ignore_older: 72h
+        condition: (${host.platform} != "windows") and (${host.os_version} != "12
+          (bookworm)" and ${host.os_version} != "13 (trixie)" and
+          (${host.os_platform} != "amzn" or ${host.os_version} != "2023") and
+          (${host.os_platform} != "sles" or (${host.os_version} != "15 SP1" and
+          ${host.os_version} != "15-SP1" and ${host.os_version} != "15 SP2" and
+          ${host.os_version} != "15-SP2" and ${host.os_version} != "15 SP3" and
+          ${host.os_version} != "15-SP3" and ${host.os_version} != "15 SP4" and
+          ${host.os_version} != "15-SP4" and ${host.os_version} != "15 SP5" and
+          ${host.os_version} != "15-SP5" and ${host.os_version} != "15 SP6" and
+          ${host.os_version} != "15-SP6" and ${host.os_version} != "15 SP7" and
+          ${host.os_version} != "15-SP7" and ${host.os_version} != "16.0")))
+  - id: journald-system-006509ce-c5a6-442c-a453-e3f7d203d600
+    name: system-3
+    revision: 1
+    type: journald
+    use_output: default
+    meta:
+      package:
+        name: system
+        version: 3.5.0
+        policy_template: system
+        release: ga
+    data_stream:
+      namespace: default
+    package_policy_id: 006509ce-c5a6-442c-a453-e3f7d203d600
+    streams:
+      - id: journald-system.auth-006509ce-c5a6-442c-a453-e3f7d203d600
+        type: journald
+        data_stream:
+          dataset: system.auth
+          type: logs
+        seek: head
+        include_matches:
+          - SYSLOG_FACILITY=4
+          - SYSLOG_FACILITY=10
+        tags: null
+        processors:
+          - add_fields:
+              target: event
+              fields:
+                module: system
+        condition: (${host.platform} != "windows") and (${host.os_version} == "12
+          (bookworm)" or ${host.os_version} == "13 (trixie)" or
+          (${host.os_platform} == "amzn" and ${host.os_version} == "2023") or
+          (${host.os_platform} == "sles" and (${host.os_version} == "15 SP1" or
+          ${host.os_version} == "15-SP1" or ${host.os_version} == "15 SP2" or
+          ${host.os_version} == "15-SP2" or ${host.os_version} == "15 SP3" or
+          ${host.os_version} == "15-SP3" or ${host.os_version} == "15 SP4" or
+          ${host.os_version} == "15-SP4" or ${host.os_version} == "15 SP5" or
+          ${host.os_version} == "15-SP5" or ${host.os_version} == "15 SP6" or
+          ${host.os_version} == "15-SP6" or ${host.os_version} == "15 SP7" or
+          ${host.os_version} == "15-SP7" or ${host.os_version} == "16.0")))
+      - id: journald-system.syslog-006509ce-c5a6-442c-a453-e3f7d203d600
+        type: journald
+        data_stream:
+          dataset: system.syslog
+          type: logs
+        seek: head
+        include_matches:
+          - SYSLOG_FACILITY=0
+          - SYSLOG_FACILITY=1
+          - SYSLOG_FACILITY=2
+          - SYSLOG_FACILITY=3
+          - SYSLOG_FACILITY=5
+          - SYSLOG_FACILITY=6
+          - SYSLOG_FACILITY=7
+          - SYSLOG_FACILITY=8
+          - SYSLOG_FACILITY=9
+          - SYSLOG_FACILITY=11
+          - SYSLOG_FACILITY=12
+          - SYSLOG_FACILITY=15
+        tags: null
+        processors:
+          - add_fields:
+              target: event
+              fields:
+                module: system
+        condition: (${host.platform} != "windows") and (${host.os_version} == "12
+          (bookworm)" or ${host.os_version} == "13 (trixie)" or
+          (${host.os_platform} == "amzn" and ${host.os_version} == "2023") or
+          (${host.os_platform} == "sles" and (${host.os_version} == "15 SP1" or
+          ${host.os_version} == "15-SP1" or ${host.os_version} == "15 SP2" or
+          ${host.os_version} == "15-SP2" or ${host.os_version} == "15 SP3" or
+          ${host.os_version} == "15-SP3" or ${host.os_version} == "15 SP4" or
+          ${host.os_version} == "15-SP4" or ${host.os_version} == "15 SP5" or
+          ${host.os_version} == "15-SP5" or ${host.os_version} == "15 SP6" or
+          ${host.os_version} == "15-SP6" or ${host.os_version} == "15 SP7" or
+          ${host.os_version} == "15-SP7" or ${host.os_version} == "16.0")))
+  - id: winlog-system-006509ce-c5a6-442c-a453-e3f7d203d600
+    name: system-3
+    revision: 1
+    type: winlog
+    use_output: default
+    meta:
+      package:
+        name: system
+        version: 3.5.0
+        policy_template: system
+        release: ga
+    data_stream:
+      namespace: default
+    package_policy_id: 006509ce-c5a6-442c-a453-e3f7d203d600
+    streams:
+      - id: winlog-system.application-006509ce-c5a6-442c-a453-e3f7d203d600
+        name: Application
+        data_stream:
+          dataset: system.application
+          type: logs
+        ignore_older: 72h
+        start_position: beginning
+        processors:
+          - add_fields:
+              target: event
+              fields:
+                module: system
+        condition: ${host.platform} == 'windows'
+      - id: winlog-system.security-006509ce-c5a6-442c-a453-e3f7d203d600
+        name: Security
+        data_stream:
+          dataset: system.security
+          type: logs
+        ignore_older: 72h
+        start_position: beginning
+        tags: null
+        processors:
+          - add_fields:
+              target: event
+              fields:
+                module: system
+          - decode_xml:
+              when:
+                and:
+                  - has_fields:
+                      - winlog.event_data.TaskContent
+                  - equals:
+                      winlog.provider_name: Microsoft-Windows-Security-Auditing
+              field: winlog.event_data.TaskContent
+              target_field: winlog._tmp.scheduled_task.task_content
+              to_lower: true
+              ignore_missing: true
+              ignore_failure: true
+          - decode_xml:
+              when:
+                and:
+                  - has_fields:
+                      - winlog.event_data.TaskContentNew
+                  - equals:
+                      winlog.provider_name: Microsoft-Windows-Security-Auditing
+              field: winlog.event_data.TaskContentNew
+              target_field: winlog._tmp.scheduled_task.task_content_new
+              to_lower: true
+              ignore_missing: true
+              ignore_failure: true
+        condition: ${host.platform} == 'windows'
+      - id: winlog-system.system-006509ce-c5a6-442c-a453-e3f7d203d600
+        name: System
+        data_stream:
+          dataset: system.system
+          type: logs
+        ignore_older: 72h
+        start_position: beginning
+        processors:
+          - add_fields:
+              target: event
+              fields:
+                module: system
+        condition: ${host.platform} == 'windows'
+  - id: system/metrics-system-006509ce-c5a6-442c-a453-e3f7d203d600
+    name: system-3
+    revision: 1
+    type: system/metrics
+    use_output: default
+    meta:
+      package:
+        name: system
+        version: 3.5.0
+        policy_template: system
+        release: ga
+    data_stream:
+      namespace: default
+    package_policy_id: 006509ce-c5a6-442c-a453-e3f7d203d600
+    streams:
+      - id: system/metrics-system.cpu-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.cpu
+          type: metrics
+        metricsets:
+          - cpu
+        cpu.metrics:
+          - percentages
+          - normalized_percentages
+        period: 10s
+      - id: system/metrics-system.diskio-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.diskio
+          type: metrics
+        metricsets:
+          - diskio
+        diskio.include_devices: null
+        period: 10s
+      - id: system/metrics-system.filesystem-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.filesystem
+          type: metrics
+        metricsets:
+          - filesystem
+        period: 1m
+        processors:
+          - drop_event.when.regexp:
+              system.filesystem.mount_point: ^/(sys|cgroup|proc|dev|etc|host|lib|snap)($|/)
+      - id: system/metrics-system.fsstat-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.fsstat
+          type: metrics
+        metricsets:
+          - fsstat
+        period: 1m
+        processors:
+          - drop_event.when.regexp:
+              system.fsstat.mount_point: ^/(sys|cgroup|proc|dev|etc|host|lib|snap)($|/)
+      - id: system/metrics-system.load-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.load
+          type: metrics
+        metricsets:
+          - load
+        period: 10s
+        condition: ${host.platform} != 'windows'
+      - id: system/metrics-system.memory-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.memory
+          type: metrics
+        metricsets:
+          - memory
+        period: 10s
+      - id: system/metrics-system.network-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.network
+          type: metrics
+        metricsets:
+          - network
+        period: 10s
+        interfaces: null
+        network.interfaces: null
+      - id: system/metrics-system.process-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.process
+          type: metrics
+        metricsets:
+          - process
+        period: 10s
+        process.include_top_n.by_cpu: 5
+        process.include_top_n.by_memory: 5
+        process.cmdline.cache.enabled: true
+        process.cgroups.enabled: false
+        process.include_cpu_ticks: false
+        processes:
+          - .*
+      - id: system/metrics-system.process.summary-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.process.summary
+          type: metrics
+        metricsets:
+          - process_summary
+        period: 10s
+      - id: system/metrics-system.socket_summary-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.socket_summary
+          type: metrics
+        metricsets:
+          - socket_summary
+        period: 10s
+      - id: system/metrics-system.uptime-006509ce-c5a6-442c-a453-e3f7d203d600
+        data_stream:
+          dataset: system.uptime
+          type: metrics
+        metricsets:
+          - uptime
+        period: 10s
+  - id: audit/auditd-auditd-ad9ebf15-c12f-41fd-ae84-7d6235be0a5b
+    name: auditd_manager-1
+    revision: 2
+    type: audit/auditd
+    use_output: default
+    meta:
+      package:
+        name: auditd_manager
+        version: 1.21.1
+        policy_template: auditd
+        release: ga
+    data_stream:
+      namespace: default
+    package_policy_id: ad9ebf15-c12f-41fd-ae84-7d6235be0a5b
+    streams:
+      - id: audit/auditd-auditd_manager.auditd-ad9ebf15-c12f-41fd-ae84-7d6235be0a5b
+        type: audit/auditd
+        data_stream:
+          dataset: auditd_manager.auditd
+          type: logs
+        include_raw_message: true
+        socket_type: ""
+        immutable: false
+        resolve_ids: true
+        failure_mode: silent
+        audit_rules: |-
+          -a always,exit -F arch=b64 -S execve -k exec
+          -a always,exit -F arch=b32 -S execve -k exec
+          -w /etc/passwd -p wa -k identity
+          -w /etc/shadow -p wa -k identity
+        backlog_limit: 8192
+        rate_limit: 0
+        include_warnings: false
+        backpressure_strategy: auto
+        tags:
+          - auditd_manager-auditd
+        condition: ${host.platform} == 'linux'
+signed:
+  data: eyJpZCI6ImQyMjc5ZmUxLTFkN2MtNDc5ZS1hODIxLWEyMmRkM2UzYzFlZCIsImFnZW50Ijp7ImZlYXR1cmVzIjp7fSwicHJvdGVjdGlvbiI6eyJlbmFibGVkIjpmYWxzZSwidW5pbnN0YWxsX3Rva2VuX2hhc2giOiJucm40RldxN0N2NnBiUnM1ZldTWmdDM2VhZ1FDQVJPdWYzSjZNM0xvRjdBPSIsInNpZ25pbmdfa2V5IjoiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFRWNZQ0p4VVYzV1Y1SktOcG1PSVZFOUlMWE1RU3ZSWVE3dkVwQ2t2WHVpZW43L2xaL29FbG9QdTdWcHZuQ3dIRTB4MGdiUnh5YkZMR0NyN2MxVjhjSUE9PSJ9fSwiaW5wdXRzIjpbeyJpZCI6ImxvZ2ZpbGUtc3lzdGVtLTAwNjUwOWNlLWM1YTYtNDQyYy1hNDUzLWUzZjdkMjAzZDYwMCIsIm5hbWUiOiJzeXN0ZW0tMyIsInJldmlzaW9uIjoxLCJ0eXBlIjoibG9nZmlsZSJ9LHsiaWQiOiJqb3VybmFsZC1zeXN0ZW0tMDA2NTA5Y2UtYzVhNi00NDJjLWE0NTMtZTNmN2QyMDNkNjAwIiwibmFtZSI6InN5c3RlbS0zIiwicmV2aXNpb24iOjEsInR5cGUiOiJqb3VybmFsZCJ9LHsiaWQiOiJ3aW5sb2ctc3lzdGVtLTAwNjUwOWNlLWM1YTYtNDQyYy1hNDUzLWUzZjdkMjAzZDYwMCIsIm5hbWUiOiJzeXN0ZW0tMyIsInJldmlzaW9uIjoxLCJ0eXBlIjoid2lubG9nIn0seyJpZCI6InN5c3RlbS9tZXRyaWNzLXN5c3RlbS0wMDY1MDljZS1jNWE2LTQ0MmMtYTQ1My1lM2Y3ZDIwM2Q2MDAiLCJuYW1lIjoic3lzdGVtLTMiLCJyZXZpc2lvbiI6MSwidHlwZSI6InN5c3RlbS9tZXRyaWNzIn0seyJpZCI6ImF1ZGl0L2F1ZGl0ZC1hdWRpdGQtYWQ5ZWJmMTUtYzEyZi00MWZkLWFlODQtN2Q2MjM1YmUwYTViIiwibmFtZSI6ImF1ZGl0ZF9tYW5hZ2VyLTEiLCJyZXZpc2lvbiI6MiwidHlwZSI6ImF1ZGl0L2F1ZGl0ZCJ9XX0=
+  signature: MEYCIQCNr5Tw8IWroQx4gl8p5QeUzQTAO8cHWzaQN+8MPB0+1QIhAOKEttu7pECe2jAiqQpaDqJVMJH+KhBoeuDa/eKpPaqo
+secret_references: []
+namespaces:
+  - default
