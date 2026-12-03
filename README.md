@@ -2,7 +2,7 @@
 
 *Building, tuning, and evaluating rule-based threat detection in a self-built lab environment.*
 
-Hi! This is my Home Lab capstone project. I built a mini security operations center (SOC) inside an isolated virtual company network: six VMs simulating a small organization, a full Elastic SIEM collecting logs from every machine, seven custom detection rules mapped to MITRE ATT&CK, and a measurement pipeline that tests each rule against both real attack simulations and a day of scripted normal ("benign") activity, so I can report an actual false-positive rate instead of just "it worked once."
+Hi! This is my Home Lab project. I built a mini security operations center (SOC) inside an isolated virtual company network: six VMs simulating a small organization, a full Elastic SIEM collecting logs from every machine, seven custom detection rules mapped to MITRE ATT&CK, and a measurement pipeline that tests each rule against both real attack simulations and a day of scripted normal ("benign") activity, so I can report an actual false-positive rate instead of just "it worked once."
 
 ---
 
