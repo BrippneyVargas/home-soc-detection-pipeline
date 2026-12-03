@@ -48,15 +48,17 @@ Everything attack-and-defend related happens on Corp-LAN; logs leave each host o
 
 ## The 7 Detections
 
-| Rule | Technique | Tactic | Status |
-|---|---|---|---|
-| HSOC-001 | T1110 Brute Force | Credential Access | ✅ Fired on test |
-| HSOC-002 | T1059.001 PowerShell (encoded command) | Execution | ✅ Fired on test |
-| HSOC-003 | T1053.005 Scheduled Task | Persistence | ✅ Fired on test |
-| HSOC-004 | T1547.001 Registry Run Keys | Persistence | ✅ Fired on test |
-| HSOC-005 | T1003.001 LSASS Memory | Credential Access | ⚠️ Deployed, blocked by Defender (negative result, documented) |
-| HSOC-006 | T1021.002 Remote Services: SMB/Admin Shares | Lateral Movement | ✅ Fired on test |
-| HSOC-007 | T1046 Network Service Discovery | Discovery | ✅ Fired on test |
+| Rule | Technique | Tactic | Status | FP/day before -> after |
+|---|---|---|---|---|
+| HSOC-001 | T1110 Brute Force | Credential Access | ✅ Fired on test | 0 -> 0 |
+| HSOC-002 | T1059.001 PowerShell (encoded command) | Execution | ✅ Fired on test, tuned | 398 -> 0 |
+| HSOC-003 | T1053.005 Scheduled Task | Persistence | ✅ Fired on test | 0 -> 0 |
+| HSOC-004 | T1547.001 Registry Run Keys | Persistence | ✅ Fired on test | 0 -> 0 |
+| HSOC-005 | T1003.001 LSASS Memory | Credential Access | ⚠️ Deployed, blocked by Defender (negative result, documented) | N/A |
+| HSOC-006 | T1021.002 Remote Services: SMB/Admin Shares | Lateral Movement | ✅ Fired on test, tuned | 176 -> 0 |
+| HSOC-007 | T1046 Network Service Discovery | Discovery | ✅ Fired on test | 0 -> 0 |
+
+FP/day figures are extrapolated from a 2h23m baseline window on 2026-12-03 and verified after tuning by spot-check, not a full days-4-5 held-out re-run — see `docs/tuning-log.md` and the Limitations section of the final report.
 
 ---
 
@@ -90,12 +92,14 @@ Everything attack-and-defend related happens on Corp-LAN; logs leave each host o
 
 ---
 
-## Results and Takeaways *(update after the baseline and tuning are complete)*
+## Results and Takeaways
 
 * **Detections:** 6 of 7 rules validated live with Atomic Red Team or manual technique simulation. The 7th (HSOC-005, LSASS memory access) is deployed and built from the same Sigma logic as the others, but every Atomic Red Team test variant was silently blocked by Windows Defender's built-in behavior monitoring (confirmed via `Get-MpThreatDetection`), even with folder exclusions in place and even when attempting the technique by hand. This is treated as a genuine finding rather than a gap: it demonstrates that endpoint protection and detection engineering work as layered, complementary controls — Defender caught what the SIEM rule was never given the chance to see live.
-* **Alert tuning:** [add before/after detection rate and false positives per day, per rule, once the baseline finishes]
+* **Baseline:** a 2h23m scripted-benign-activity run on 2026-12-03 produced 49 total alerts. Only two of the seven rules were noisy: HSOC-002 (34 alerts, ~398/day extrapolated) and HSOC-006 (15 alerts, ~176/day extrapolated). The other five produced zero false positives.
+* **Alert tuning:** both noisy rules were retuned one change at a time and verified by spot-check to 0 false positives/day while keeping 100% detection on their tested attack variant — see `docs/tuning-log.md` for the exact before/after change, reasoning, and accepted trade-offs. This was not validated against a full days-4-5 held-out re-run (the planned 5-day baseline did not complete in time for the Dec 4 deadline); that remains future work.
 * **What didn't work:** Windows Defender's Tamper Protection prevented disabling real-time protection even as Administrator, which is the expected behavior of that control and is documented as risk R1 in the design document.
-* **Stretch (AI):** [add LLM triage accuracy and anomaly detector comparison, only if completed]
+* **Process deviation:** the HSOC-002 and HSOC-006 tuning changes were made directly in Kibana rather than through the Sigma-file-plus-git-branch workflow the course guide describes, because neither rule's logic (a flag combination, an event sequence) can be expressed in a single Sigma detection alone. The change history lives in `docs/tuning-log.md` and `docs/worklog.md`.
+* **Stretch (AI):** not attempted — the core pipeline, baseline, and tuning results took priority given the schedule, per the project proposal's own guidance to never trade stretch work for the core results.
 * **Skills gained:** Security agent configuration, log analysis, detection engineering, alert tuning, Sigma-to-SIEM rule conversion, and building a SIEM pipeline from scratch.
 
 ---
@@ -112,7 +116,7 @@ Everything attack-and-defend related happens on Corp-LAN; logs leave each host o
 * `/runbooks`: Analyst triage runbook for each rule
 * `/dashboards`: Exported Kibana dashboard and ATT&CK Navigator layer
 * `/stretch`: AI experiments (LLM triage, anomaly detection), if reached
-* You can see screenshots of my dashboards or a demo video here: `[Add a link to an image or short video of your screen if you have one]`
+* Screenshots of the Kibana dashboard, tuning validation, and alert evidence are in `docs/evidence/`.
 
 ## Credits
 

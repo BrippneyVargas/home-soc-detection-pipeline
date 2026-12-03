@@ -28,4 +28,4 @@
 | chrony (SIEM01, SENSOR01) | 4.5-1ubuntu4.2 | 2026-11-27 |
 | Nmap, Hydra (KALI01) | CONFIRM (`nmap --version`) | |
 | Atomic Red Team | Installed manually from GitHub archive (`invoke-atomicredteam` + `atomic-red-team`, master branch zips, extracted with `tar`) — official one-line installer was blocked by Windows Defender | 2026-12-02 |
-| MITRE ATT&CK | CONFIRM (version used in the Navigator layer, Part 12) | |
+| MITRE ATT&CK | Enterprise v16, Navigator layer schema v4.5 | 2026-12-03 |

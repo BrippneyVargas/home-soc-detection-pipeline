@@ -1,0 +1,126 @@
+{
+  "name": "Home SOC Detection Pipeline - Coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Coverage of the 7 HSOC detection rules built for the Home SOC Detection Pipeline capstone. Scores are tuned detection rate (percent of attack runs the rule alerted on); comments give the rule ID and the tuned false-positive rate, measured 2026-12-03.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1110",
+      "tactic": "credential-access",
+      "score": 100,
+      "color": "",
+      "comment": "HSOC-001 Brute Force Failed Logons. Detection rate 100%, 0 false positives/day. Detected via repeated Event ID 4625 on DC01.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 100,
+      "color": "",
+      "comment": "HSOC-002 Suspicious PowerShell Encoded Command. Detection rate 100%, false positives per day went from 398 (original rule) to 0 after tuning (2026-12-03): now requires -EncodedCommand together with a hidden-window/no-profile/bypass flag.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 100,
+      "color": "",
+      "comment": "HSOC-003 Suspicious Scheduled Task Creation. Detection rate 100%, 0 false positives/day. Detected via Event ID 4698.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "score": 100,
+      "color": "",
+      "comment": "HSOC-004 Registry Run Key Modification. Detection rate 100%, 0 false positives/day. Fixed a field-name bug (Details -> registry.data.strings) that initially prevented any match.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 0,
+      "color": "#808080",
+      "comment": "HSOC-005 LSASS Memory Access. Detection capability unconfirmed: Windows Defender silently blocked every attempt (Atomic Red Team and manual) before it produced telemetry for the rule to act on, confirmed via Get-MpThreatDetection. Documented as a negative result, not a failed detection.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1021.002",
+      "tactic": "lateral-movement",
+      "score": 100,
+      "color": "",
+      "comment": "HSOC-006 Admin Share Access (sequence). Detection rate 100%, false positives per day went from 176 (original rule) to 0 after tuning (2026-12-03): EQL sequence corrected from Security to System channel for Event 7045, and a PsExec-style remote-service-creation clause was added. No source-host allowlist yet.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1046",
+      "tactic": "discovery",
+      "score": 100,
+      "color": "",
+      "comment": "HSOC-007 Port Scan. Detection rate 100%, 0 false positives/day despite deliberately-injected authorized-monitoring noise from UBU-SRV01's scheduled nmap checks.",
+      "enabled": true,
+      "metadata": [],
+      "links": [],
+      "showSubtechniques": false
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ff6666",
+      "#ffe766",
+      "#8ec843"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Gray = detection unconfirmed (blocked upstream)",
+      "color": "#808080"
+    }
+  ],
+  "metadata": [],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}
