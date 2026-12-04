@@ -85,10 +85,12 @@ FP/day figures are extrapolated from a 2h23m baseline window on 2026-12-03 and v
 
 ## Research Questions
 
-* How much can iterative tuning reduce false positives per rule without lowering its detection rate?
-* Which ATT&CK techniques are easiest and hardest to detect reliably with rules, and why?
-* *(Stretch)* How accurately can an LLM classify alerts as true or false positives?
-* *(Stretch)* How does an anomaly detector compare with tuned rules?
+* **How much can iterative tuning reduce false positives per rule without lowering its detection rate?**
+  For the two rules that were noisy in the baseline, one tuning pass each eliminated all observed false positives — HSOC-002 went from 34 alerts (~398/day extrapolated) to 0, and HSOC-006 from 15 alerts (~176/day extrapolated) to 0 — while both held 100% detection on their tested attack variant (spot-check, not a full days-4-5 held-out re-run; see `docs/tuning-log.md`). The fix wasn't free: HSOC-002 now requires a concealment flag alongside `-EncodedCommand`, so it would miss an attacker using an encoded command with no such flag, and HSOC-006 still has no source-host allowlist. Both trade-offs are logged in `docs/tuning-log.md`.
+* **Which ATT&CK techniques are easiest and hardest to detect reliably with rules, and why?**
+  Easiest: HSOC-001, HSOC-003, HSOC-004 and HSOC-007 — each fired cleanly with zero false positives before any tuning was needed, because each has a narrow, fairly unambiguous signature (a spray of failed logons, a specific scheduled-task/registry-run-key write, a scan). Hardest: HSOC-002 and HSOC-006 — both needed a second pass because their raw signal (any encoded PowerShell command; any admin-share access) overlaps heavily with routine IT admin activity, and separating true from false positives took a flag combination (HSOC-002) or an event-correlation sequence (HSOC-006) that a single Sigma rule alone couldn't express (`docs/sigma-gaps.md`). HSOC-005 (LSASS memory access) is a separate case: the rule itself isn't hard to write, but it was never live-validated, because Windows Defender blocked every attack attempt before the rule had a chance to see it.
+* *(Stretch)* How accurately can an LLM classify alerts as true or false positives? — not attempted; the core pipeline, baseline and tuning took priority given the Dec 4 deadline.
+* *(Stretch)* How does an anomaly detector compare with tuned rules? — not attempted, for the same reason.
 
 ---
 
@@ -106,8 +108,8 @@ FP/day figures are extrapolated from a 2h23m baseline window on 2026-12-03 and v
 
 ## 🚀 How to explore the project
 
-* `/docs`: Architecture, detection plans, tuning log, NIST mapping, work log, version notes, Sigma-to-Elastic conversion gaps, and per-VM build notes
-* `/lab`: Lab configs (VM build notes, Sysmon config, GPO export and audit settings in `/lab/gpo`, Fleet agent policies in `/lab/fleet`, auditd rules, Zeek and time-sync configs in `/lab/sensor01`)
+* `/docs`: Network/IP plan, NIST mapping, tuning log, version notes, work log, and Sigma-to-Elastic conversion gaps
+* `/lab`: Lab configs and per-VM build notes (GPO export in `/lab/gpo`, Fleet agent policies in `/lab/fleet`, Zeek and time-sync configs in `/lab/sensor01`)
 * `/rules/sigma`: My detection rules in Sigma format
 * `/rules/elastic`: The same rules converted to Elastic queries
 * `/tests/atomic`: Attack test wrappers with ground-truth logging
