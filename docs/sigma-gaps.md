@@ -4,7 +4,7 @@ Places where a Sigma file alone cannot express the detection, and what was done 
 
 | Rule | What Sigma cannot do | What I did instead |
 | --- | --- | --- |
-| HSOC-001 | Count events over time (10 or more failed logons from one source.ip in 5 minutes) | The Sigma file selects the failed logon (event 4625). A Kibana **Threshold** rule groups by `source.ip` and counts. A second Threshold rule counts distinct `user.name` (5 or more) to catch password spraying |
+| HSOC-001 | Count events over time (10 or more failed logons from one source.ip in 5 minutes) | The Sigma file selects the failed logon (event 4625). A Kibana **Threshold** rule groups by `source.ip` and counts. A second Threshold rule counting distinct `user.name` to catch password spraying was planned but not built; the spraying and failure-then-success clauses are left out, as noted in the final report's Limitations section |
 | HSOC-006 | Describe a sequence (network logon, then a service install within 60 seconds) | The Sigma file selects admin share access (event 5140). A Kibana **EQL sequence** rule covers the sequence |
 | HSOC-007 | Count distinct values over time (25 or more different destination ports from one source in 60 seconds) | The Sigma file selects refused or unanswered connections. A Kibana **Threshold** rule groups by `source.ip` and counts distinct `destination.port` |
 | HSOC-007 | Field names differ between Zeek log formats | The rule uses the Elastic integration's own field `zeek.connection.state` directly, and is converted without a pipeline. The Kibana rule uses the index pattern `logs-zeek.connection-*` |

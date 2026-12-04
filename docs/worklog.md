@@ -42,11 +42,11 @@
 - Downloaded the Elastic Agent 9.5.6 packages for Windows and Linux x86_64 to the downloads folder.
 
 ## 2026-11-18
-- Applied the audit policy by Group Policy; `auditpol` on DC01 showed Success and Failure on Logon, Credential Validation, File Share and Kerberos, and Success on Process Creation. Snapshot `audit-gpo-ok`.
+- Applied the audit policy by Group Policy; `auditpol` on DC01 showed Success and Failure on Logon, Credential Validation, File Share and Kerberos, and Success on Process Creation.
 
 ## 2026-11-23
 - Problem: the audit GPO had disappeared on DC01 (`Get-GPO -All` showed only the two default GPOs). Recreated it, linked it to the Domain Controllers OU and the domain root, and wrote the audit.csv in SYSVOL.
-- Problem: `auditpol` still showed No Auditing. Cause: the Advanced Audit CSE GUID was missing from `gPCMachineExtensionNames`. Fixed it with `Set-ADObject`; the settings then applied on DC01.
+- Problem: `auditpol` still showed No Auditing. Cause: the Advanced Audit CSE GUID was missing from `gPCMachineExtensionNames`. Fixed it with `Set-ADObject`; the settings then applied on DC01. Snapshot `audit-gpo-ok` taken.
 - Problem: WIN-CLI01 `gpupdate` failed ("lack of network connectivity") although ping, DNS and `nltest` worked. Cause: broken secure channel and a missing computer account in AD. Unjoined it with WMI, restarted, rejoined; `Test-ComputerSecureChannel` returned True and the audit policy applied.
 - Sysmon installed on DC01 and WIN-CLI01 with sysmon-modular. Added the shared folder `downloads` on DC01 (it was missing).
 - Installed the System (3.5.0), Windows (3.13.1) and Auditd Manager (1.21.1) integrations from the Integrations page (SIEM01 NAT cable on, then off). Created the three Fleet policies: `windows-endpoints`, `linux-endpoints` and `network-sensor`.

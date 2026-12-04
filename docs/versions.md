@@ -23,9 +23,10 @@
 | Fleet integration: Auditd Manager | 1.21.1 | 2026-11-23 |
 | Fleet integration: Zeek Logs | 5.0.2 | 2026-11-27 |
 | Sysmon | v15.22 | 2026-11-23 |
-| sysmon-modular config (Olaf Hartong) | CONFIRM (date or commit of the downloaded `sysmonconfig.xml`) | |
+| sysmon-modular config (Olaf Hartong) | Downloaded from the sysmon-modular GitHub repo | 2026-11-08 |
 | Zeek | 9.0.1 (JSON log output on) | 2026-11-27 |
 | chrony (SIEM01, SENSOR01) | 4.5-1ubuntu4.2 | 2026-11-27 |
-| Nmap, Hydra (KALI01) | CONFIRM (`nmap --version`) | |
+| Nmap | 7.99 (KALI01) | 2026-11-17 |
+| Hydra | v9.7 (KALI01) | 2026-11-17 |
 | Atomic Red Team | Installed manually from GitHub archive (`invoke-atomicredteam` + `atomic-red-team`, master branch zips, extracted with `tar`) — official one-line installer was blocked by Windows Defender | 2026-12-02 |
 | MITRE ATT&CK | Enterprise v16, Navigator layer schema v4.5 | 2026-12-03 |
