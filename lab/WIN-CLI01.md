@@ -3,7 +3,7 @@
 **Date built:** 2026-11-16 (rebuilt on a new ISO after the first one expired)
 **Time spent:** 10 hours
 **Snapshots taken:** cli01-domain-joined (taken after the successful domain join), sysmon-ok (after Sysmon was installed), logging-on (taken after the Elastic Agent was verified)
-**Evaluation start date (Windows only):** 2026-11-16 (new ISO). Ends 2027-02-14 (90 days from build; confirmed by `slmgr /xpr` showing "license valid for 89 days" on 2026-12-02, consistent with the 90-day window)
+**Evaluation start date (Windows only):** 2026-11-16 (new ISO). Ends 2027-02-14 (90 days from build; confirmed by `slmgr /xpr` showing "license valid for 89 days" on 2026-11-17, consistent with the 90-day window)
 
 ## 1. Purpose
 WIN-CLI01 is the employee workstation, joined to `corp.lab`. Most of the attacks run here, so it produces most of the logs. Since Part 7 it also has Sysmon and the Elastic Agent (policy `windows-endpoints`), so its Security, PowerShell and Sysmon logs go to SIEM01.
@@ -106,7 +106,7 @@ Get-Service "Elastic Agent", Sysmon64
 | --- | --- | --- |
 | IP addresses | `Get-NetIPAddress -AddressFamily IPv4` | Pass: Corp 10.10.10.20, Mgmt 10.10.20.21 |
 | Build | `systeminfo` | Pass: Windows 11 Enterprise Evaluation, 10.0.26300, fresh install on 2026-11-16 |
-| Licence | `slmgr /xpr` | Pass: Windows is in Evaluation mode, license valid for 89 days (checked 2026-12-02), consistent with the 90-day window from the 2026-11-16 build date. On 2026-11-23 the desktop watermark briefly read "Windows License is expired" with the old build text (26100) even though `Get-ComputerInfo` reported build 26300. The watermark was gone later the same day |
+| Licence | `slmgr /xpr` | Pass: Windows is in Evaluation mode, license valid for 89 days (checked 2026-11-17), consistent with the 90-day window from the 2026-11-16 build date. On 2026-11-23 the desktop watermark briefly read "Windows License is expired" with the old build text (26100) even though `Get-ComputerInfo` reported build 26300. The watermark was gone later the same day |
 | DNS | `Resolve-DnsName corp.lab` | Pass: returns 10.10.10.10 |
 | DC01 port 445 | `Test-NetConnection 10.10.10.10 -Port 445` | Pass: `TcpTestSucceeded : True` |
 | Domain membership | `(Get-CimInstance Win32_ComputerSystem) \| Select Name, Domain, PartOfDomain` | Pass: WIN-CLI01, corp.lab, True (re-checked after the second rejoin on 2026-11-23) |

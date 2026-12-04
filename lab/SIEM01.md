@@ -12,7 +12,7 @@ SIEM01 is the log server. Elasticsearch stores the logs, Kibana is the web page 
 | --- | --- |
 | OS / version | Ubuntu Server 24.04.5 LTS (noble) |
 | Hostname / admin user | `siem01` / `socadmin` |
-| RAM / CPUs / Disk | 7.8 GiB RAM and 4 GiB swap (from `free -h`). 4 CPUs, 40 GB disk (`nproc`, `df -h`) |
+| RAM / CPUs / Disk | 7.8 GiB RAM and 4 GiB swap (from `free -h`). 4 CPUs, 60 GB disk (`nproc`, `df -h`) |
 | Adapter 1 | Host-only (Mgmt-Net), IP 10.10.20.10 (host computer is 10.10.20.1) |
 | Adapter 2 | NAT, temporary for installs and for downloading Fleet integrations. Cable Connected is off when not needed (switched off again on 2026-11-24, confirmed still off) |
 | Software | Elasticsearch, Kibana, Fleet Server and Elastic Agent, all 9.5.6 |
