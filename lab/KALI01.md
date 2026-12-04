@@ -17,7 +17,7 @@ KALI01 is the attacker machine. It runs the Nmap and Hydra tests against DC01 an
 | Adapter 1 | Internal Network `corplan`, MAC 08:00:27:C3:FB:76 |
 | Adapter 2 | Host-only (Mgmt-Net), MAC 08:00:27:DF:CD:88 |
 | Adapter 3 | NAT, MAC 08:00:27:B9:8F:9C. Temporary: Cable Connected unticked after the Elastic Agent install, 2026-11-24 (assumed). `eth2` showed DOWN on 2026-11-24 |
-| Other | Shared Clipboard: Bidirectional (assumed). Guest Additions: present — `vboxguest`/`vboxsf` modules loaded (assumed, checked with `lsmod \| grep vbox`) |
+| Other | Shared Clipboard: Bidirectional (assumed). Guest Additions: present — `vboxguest`/`vboxsf` modules loaded (assumed, checked with `lsmod | grep vbox`) |
 
 ## 3. Network
 | Interface | Network | IP |
@@ -79,7 +79,7 @@ sudo systemctl disable --now ssh   # confirmed run (assumed)
 | UBU-SRV01 ports | `nmap -p 22,80 10.10.10.30` | Pass: 22 (ssh) and 80 (http) open |
 | SSH to UBU-SRV01 | `ssh labuser@10.10.10.30` | Pass: reached the SSH fingerprint prompt, cancelled before logging in |
 | SSH from the host | `ssh kali@10.10.20.51` | Worked after SSH was enabled for the agent copy (2026-11-24). Switched off again afterwards (confirmed, assumed) |
-| Password list contains the `labuser` password | `cat ~/pw.txt` | Pass (assumed): the list includes `Welcome1`, consistent with the deliberately weak `labuser` password used on UBU-SRV01 |
+| Password list covers the `labuser` test | `cat ~/pw.txt` | Pass: the list holds five common weak passwords for the Hydra test against UBU-SRV01's deliberately weak `labuser` account. The real `labuser` password is not recorded in these notes (see `UBU-SRV01.md`), so which list entry matches it is intentionally not stated here |
 | Elastic Agent install | `sudo ./elastic-agent install ...` | Pass: "Successfully enrolled the Elastic Agent" and "Elastic Agent has been successfully installed" (2026-11-24) |
 | Fleet | Fleet, Agents | Pass (assumed): kali shows Healthy on policy linux-endpoints |
 | Data in Kibana | Discover, top values of `host.name` | Pass: kali listed (89% of the first 15 minutes, 48.5% over the first hour) |
