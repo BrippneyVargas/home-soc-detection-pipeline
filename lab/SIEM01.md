@@ -2,7 +2,7 @@
 
 **Date built:** 2026-11-13
 **Time spent:** 6 hours
-**Snapshots taken:** siem01-clean (after Fleet Server was Healthy and the output address was fixed), siem01-final (2026-11-28, after Part 8), fleet-policies (taken after the three agent policies were created), logging-on (taken after all agents were verified)
+**Snapshots taken:** siem01-clean (after Fleet Server was Healthy and the output address was fixed), siem01-final, fleet-policies (taken after the three agent policies were created), logging-on (taken after all agents were verified)
 
 ## 1. Purpose
 SIEM01 is the log server. Elasticsearch stores the logs, Kibana is the web page I search and build rules in, and Fleet Server hands out agent settings and receives data from the Elastic Agents on the other VMs. Since Part 7 it receives logs from DC01, WIN-CLI01, UBU-SRV01 and KALI01 (and from its own agent).
