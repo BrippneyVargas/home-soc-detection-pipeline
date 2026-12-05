@@ -34,7 +34,7 @@ graph LR
     KALI -. attacks .-> UBUSRV
 ```
 
-Everything attack-and-defend related happens on Corp-LAN; logs leave each host over the separate Mgmt-Net so log shipping never depends on (or interferes with) the network being attacked. SENSOR01 has no IP on Corp-LAN at all — it only listens.
+Everything attack-and-defend related happens on Corp-LAN; logs leave each host over the separate Mgmt-Net so log shipping never depends on (or interferes with) the network being attacked. SENSOR01 has no IP on Corp-LAN at all; it only listens.
 
 ---
 
